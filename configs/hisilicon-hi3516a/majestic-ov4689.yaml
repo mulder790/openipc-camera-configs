@@ -1,0 +1,24 @@
+# Hikvision DS-2CD2345F-IS (Hi3516A, OV4689, NAND)
+# Фрагменты /overlay/root/etc/majestic.yaml: сенсор, аудио (opus), ночной режим.
+# IR-cut: GPIO 105/104, ИК-подсветка: GPIO 114. Датчик освещённости отсутствует
+# (lightMonitor: false), поэтому день/ночь переключается API или скриптом по экспозиции.
+isp:
+  sensorConfig: /etc/sensors/ov4689_i2c_4M.ini
+
+audio:
+  enabled: true
+  volume: 100
+  srate: 8000
+  codec: opus
+  outputEnabled: false
+
+nightMode:
+  irCut: auto
+  backlight: auto
+  irCutPin1: 105
+  irCutPin2: 104
+  backlightPin: 114
+  colorToGray: true
+  irCutSingleInvert: false
+  lightMonitor: false
+  lightSensorInvert: false

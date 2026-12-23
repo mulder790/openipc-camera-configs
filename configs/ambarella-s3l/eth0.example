@@ -1,0 +1,8 @@
+# Статический eth0 для OpenIPC (Ambarella S3L / Buildroot)
+# Установка: /overlay/etc/network/interfaces.d/eth0
+# Подставьте свой IP и шлюз; hwaddress берётся из /etc/ethaddr через get_mac.
+iface eth0 inet static
+    address <CAM_IP>
+    netmask 255.255.255.0
+    gateway <GATEWAY>
+    hwaddress ether $(get_mac eth0)

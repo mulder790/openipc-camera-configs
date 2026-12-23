@@ -1,0 +1,15 @@
+#!/bin/sh
+# Electra EL-IPC-20G / Ростелеком SR340 (SSC325DE)
+# Фиксация GPIO 7 (индикатор день/ночь) и GPIO 52 (ИК-подсветка) после apply-профиля.
+# ВАЖНО: gpio4 (PIR) не делать unexport — majestic держит открытый fd.
+# Установка: /etc/rc.local (в /overlay), права 0755
+sleep 2
+for pin in 7 52; do
+    if [ -d "/sys/class/gpio/gpio$pin" ]; then
+        echo "$pin" > /sys/class/gpio/unexport
+    fi
+    echo "$pin" > /sys/class/gpio/export
+    echo out > "/sys/class/gpio/gpio$pin/direction"
+    echo 0 > "/sys/class/gpio/gpio$pin/value"
+done
+exit 0

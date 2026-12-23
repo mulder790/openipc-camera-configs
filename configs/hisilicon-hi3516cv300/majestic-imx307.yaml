@@ -1,0 +1,10 @@
+# Ростелеком IPC2322EBR5-P-C (Hi3516CV300, imx307_i2c, 1920x1080)
+# Зафиксированное состояние на паузе: ИК-подсветка выключена, IR-cut в auto.
+# GPIO55 / pad3 на этой плате — ALARM IN (не выход ИК!), по умолчанию в mux=pwm2;
+# для чтения alarm in перевести pad3 в gpio (mux=0).
+nightMode:
+  backlight: "off"
+  irLightPwmChannel: none
+  whiteLightPwmChannel: none
+  backlightInvert: false
+  irCut: auto

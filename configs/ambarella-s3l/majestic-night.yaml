@@ -1,0 +1,14 @@
+# Dahua IPC-HDPW1231FP-AS (Ambarella S3L, Sony IMX307)
+# Ночной режим Majestic; проверено на ревизии с IR-cut на GPIO 113/111 и подсветкой GPIO 5.
+# На другой физической ревизии пины могут отличаться — сверять по плате перед применением.
+# Установка: /overlay/etc/majestic.yaml
+nightMode:
+  irCutPin1: 113
+  irCutPin2: 111
+  backlightPin: 5
+  adcReadout: true
+  adcChannel: 1
+  adcInvert: true
+  minThreshold: 256
+  maxThreshold: 672
+  lightMonitor: true

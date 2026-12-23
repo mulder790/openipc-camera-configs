@@ -1,0 +1,44 @@
+#!/bin/sh
+# Ранняя инициализация GPIO 7/52 на Electra EL-IPC-20G / SR340 (SSC325DE).
+# Защита от вспышки ИК после передёргивания питания: PAD52 до инициализации
+# находится в SR_PDN_MODE_2, а при сбросе padmux на ~25-й секунде загрузки
+# защёлка GPIO 52 выставляется в 1 даже при backlight: "off".
+# Короткий сторож удерживает pin 52 в 0, пока SDK не завершит инициализацию.
+# Установка: /etc/init.d/S39sr340-gpio, права 0755
+
+GPIO_BASE=/sys/class/gpio
+PINS="7 52"
+WATCHDOG_TICKS=60
+TICK_DELAY=0.5
+
+set_gpio_low() {
+    pin=$1
+    [ -d "$GPIO_BASE/gpio$pin" ] || echo "$pin" > "$GPIO_BASE/export"
+    echo out > "$GPIO_BASE/gpio$pin/direction"
+    echo 0 > "$GPIO_BASE/gpio$pin/value"
+}
+
+case "$1" in
+    start)
+        for pin in $PINS; do
+            [ -d "$GPIO_BASE/gpio$pin" ] && echo "$pin" > "$GPIO_BASE/unexport"
+            set_gpio_low "$pin"
+        done
+        i=0
+        while [ "$i" -lt "$WATCHDOG_TICKS" ]; do
+            echo 0 > "$GPIO_BASE/gpio52/value"
+            sleep "$TICK_DELAY"
+            i=$((i + 1))
+        done
+        ;;
+    stop)
+        ;;
+    restart)
+        "$0" start
+        ;;
+    *)
+        echo "usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+exit 0

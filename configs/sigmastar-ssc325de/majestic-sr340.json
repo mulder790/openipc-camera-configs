@@ -1,0 +1,33 @@
+{
+  "doorbell": {
+    "buttonPin": 4,
+    "buttonActiveLow": false
+  },
+  "audio": {
+    "enabled": true,
+    "volume": 100,
+    "outputEnabled": true,
+    "outputVolume": 100,
+    "speakerPin": 63
+  },
+  "nightMode": {
+    "colorToGray": false,
+    "irCut": "off",
+    "irCutExercise": false,
+    "backlight": "off",
+    "whiteLight": "off",
+    "backlightPin": 52,
+    "irCutPin1": 13,
+    "irCutPin2": 12
+  },
+  "jpeg": {
+    "qfactor": 92
+  },
+  "video0": {
+    "bitrate": 4096,
+    "adjustBitrate": false,
+    "minQp": 10,
+    "maxQp": 30,
+    "noiseLevel": 2
+  }
+}
