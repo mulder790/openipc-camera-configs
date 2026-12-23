@@ -1,0 +1,15 @@
+# Локальные секреты, дампы и стоковые образы не коммитим
+*.bin
+*.ubi
+*.ubifs
+*.squashfs
+*.zip
+*.tar
+*.tar.gz
+*dump*
+*backup*
+*stock*
+.env
+*.key
+*.pem
+.vault-token
